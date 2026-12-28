@@ -29,3 +29,24 @@ html:lang(en) .metric{grid-template-columns:74px 1fr 77px}
 @media(max-width:335px){html:lang(en) .intro .btn{font-size:.85rem;padding:0 8px}}
 
 @media(max-width:760px){.stack img{position:absolute}.intro{margin-top:0}}
+
+/* Cards and local project simulations */
+@media(min-width:1100px){.cards{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.copy{padding:22px}}
+.card{position:relative;transition:transform .22s,border-color .22s}
+.copy h3{font-size:1.45rem;letter-spacing:-.035em;line-height:1.2}
+.card-actions,.result-row,.lab-actions{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card-actions{margin-top:auto;border-top:1px solid var(--line);padding-top:15px}
+.card-actions .inline{margin:0}
+.card-actions button:after{position:absolute;inset:0;content:""}
+.source{position:relative;font-weight:700;color:#c5d5e8;font-size:.92rem}
+.local .source{margin-left:8px;padding-left:15px;border-left:1px solid #485361}
+.card:has(.source[href^="https"]) .art:after{display:none}
+.demo input[type=range]{display:block;width:100%;margin:10px 0;height:30px;cursor:pointer}
+.result-row{border-top:1px solid #213145;padding:9px 0;font-size:.96rem;color:#b4c6da}
+.result-row b{color:#edf5ff;text-align:right}
+.lab-actions{justify-content:start;flex-wrap:wrap;margin:16px 0;gap:7px}
+.lab-actions button{border-radius:8px;padding:8px 13px;background:#1b2a3f;font-size:.94rem}
+.lab-actions button:first-child{background:#114340;color:var(--mint)}
+.lab-actions button:hover{background:#264764;color:white}
+.batch-row{display:grid;grid-template-columns:110px auto 14px;align-items:center;gap:10px;font-size:.94rem;margin:12px 0}
+@media(max-width:390px){.lab-actions button{font-size:.85rem;padding:8px 10px}.result-row{font-size:.88rem}.filters button{font-size:.84rem;padding:7px}.card-actions .inline{font-size:.9rem}}

@@ -80,10 +80,72 @@ function artwork(item,id){
  }
  return '<svg viewBox="0 0 640 315" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="chart'+id+'" x2="0" y2="1"><stop stop-color="'+color+'" stop-opacity=".45"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient><linearGradient id="bg'+id+'" x2="1" y2="1"><stop stop-color="'+item.bg+'"/><stop offset="1" stop-color="#101b2e"/></linearGradient><pattern id="dot'+id+'" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1" fill="#fff" opacity=".19"/></pattern></defs>'+rect(0,0,640,315,'url(#bg'+id+')',0)+rect(0,0,640,315,'url(#dot'+id+')',0)+'<g transform="translate(50 41) rotate('+(id%2?4:-4)+' 270 160)">'+rect(-6,-6,552,385,color,20,.22)+rect(0,0,540,375,'#0b1728',15)+dots+txt(79,24,['Workspace','AnyMarket  /  Power BI','Automação de tarefas','Garantias  /  Power BI'][id],12,muted)+rect(0,38,540,1,'#ffffff',0,.13)+pane+'</g></svg>';
 }
-const viewProject=tr('Ver projeto','View project');
-$('#lista').innerHTML=cases.map((item,i)=>'<button class="card" data-id="'+i+'" aria-haspopup="dialog" aria-label="'+viewProject+' '+item.name+'"><span class="art">'+artwork(item,i)+'</span><span class="copy"><span class="tags">'+item.tags+'</span><strong>'+item.name+'</strong><span class="desc">'+item.desc+'</span><span class="inline">'+viewProject+'</span></span></button>').join('');
+
+// Each chart depicts the initial scenario or the result of the action shown.
+function labArt(item,id){
+  const c=item.color;
+  const text=(x,y,label,size=20,fill='#ecf4ff',weight=700)=>
+    `<text x="${x}" y="${y}" fill="${fill}" font-size="${size}" font-weight="${weight}">${label}</text>`;
+  const rect=(x,y,w,h,fill='#172942',r=10)=>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}"/>`;
+  const dot=(x,y,r,fill=c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+  const muted='#adbed4';
+  let chart='';
+  if(item.render===stockLab){
+    chart=text(67,111,tr('Canecas','Mugs'),21,c)+text(231,111,tr('Copos','Glasses'),21,muted)+
+      repeat(2,i=>text(67,167+64*i,'AB'[i],26)+repeat(10,j=>rect(112+j*39,138+64*i,32,36,j<8-2*i?c:'#486080',5))+text(522,167+64*i,'10',26));
+  } else if(item.render===eventLab){
+    chart=rect(109,151,405,4,'#486080')+
+      tr(['Confirmar','Preparar','Cancelar'],['Confirm','Prepare','Cancel']).map((s,k)=>{
+        const x=123+190*k;
+        return dot(x,153,39,'#233d60')+dot(x,153,29,k===2?c:'#101f35')+
+          `<path d="${k===2?'M-10 -10L10 10M10 -10L-10 10':'M-12 0L-3 9L12 -8'}" transform="translate(${x} 153)" stroke="${k===2?'#132342':c}" stroke-width="5" stroke-linecap="round" fill="none"/>`+
+          '<g text-anchor="middle">'+text(x,229,s,22)+'</g>';
+      }).join('');
+  } else if(item.render===importLab){
+    chart=text(68,121,tr('6 linhas','6 rows'),32)+text(435,120,tr('1º lote','First run'),21,muted)+
+      repeat(6,i=>rect(68+i*85,144,76,52,[c,c,c,'#55deca','#788dac','#ffad76'][i],8))+
+      text(68,238,tr('3 inclusões','3 inserted'),22,c)+text(324,238,tr('1 rejeição','1 rejected'),22,'#ffad76');
+  } else if(item.render===noticeLab){
+    chart=tr(['Azul','Verde'],['Blue','Green']).map((s,i)=>{
+      const x=68+267*i;
+      return rect(x,100,235,141)+text(x+19,144,s,25)+dot(x+200,136,9,i?c:'#4ce5c9')+
+        rect(x+19,166,196,2,'#344b66',1)+text(x+19,213,i?tr('1 pendente','1 unread'):tr('1 lido','1 read'),25,i?c:'#4ce5c9');
+    }).join('');
+  } else {
+    chart=text(69,123,'R$ 100',40)+text(281,122,'+',32,muted)+text(342,123,'R$ 20',40,c)+
+      rect(69,153,499,2,'#344b66',1)+text(69,220,'Total',26,muted)+text(339,222,'R$ 120',51,c);
+  }
+  return `<svg viewBox="0 0 640 315" aria-hidden="true" font-family="DM,Arial,sans-serif">
+    <defs><linearGradient id="surface${id}" x2="1" y2="1"><stop stop-color="${item.bg}"/><stop offset="1" stop-color="#101b2e"/></linearGradient>
+    <pattern id="grid${id}" width="20" height="20" patternUnits="userSpaceOnUse">${dot(3,3,1.2,'#ffffff30')}</pattern></defs>
+    ${rect(0,0,640,315,'url(#surface'+id+')',0)}${rect(0,0,640,315,'url(#grid'+id+')',0)}
+    <g stroke="${c}" stroke-opacity=".34" stroke-width="2">${rect(36,25,568,265,'#0b1728',18)}</g>
+    ${repeat(3,i=>dot(68+i*16,59,4,i?muted:c))}${text(122,66,item.repo,19,muted)}${chart}</svg>`;
+}
+
+const firstLab=cases.length;
+cases.push(...projects(tr));
+const order=cases.map((_,i)=>i);
+const displayOrder=order.slice(firstLab).concat(order.slice(0,firstLab));
+$('#lista').innerHTML=displayOrder.map(i=>{
+ const item=cases[i];
+ const action=item.repo?tr('Testar exemplo','Try demo'):tr('Ver projeto','View project');
+ const source=item.repo?codeRoot+item.repo:item.file+'.pdf';
+ const label=item.repo?'GitHub':'PDF';
+ return `<article class="card" data-id="${i}">
+  <div class="art">${item.repo?labArt(item,i):artwork(item,i)}</div>
+  <div class="copy">
+    <span class="tags">${item.tags}</span>
+    <h3>${item.name}</h3><span class="desc">${item.desc}</span>
+    <div class="card-actions">
+     <button class="inline" aria-haspopup="dialog" aria-label="${action} · ${item.name}">${action} →</button>
+     <a class="source" href="${source}" aria-label="${label} · ${item.name}" target="_blank" rel="noopener">${label} ↗</a>
+    </div>
+  </div></article>`;
+}).join('');
 function pressed(node){[...node.parentElement.children].forEach(b=>b.setAttribute('aria-pressed',b===node))}
-$$('.filters button').forEach(b=>b.onclick=()=>{pressed(b);$$('.card').forEach((el,i)=>el.hidden=b!==b.parentNode.firstElementChild&&cases[i].type!==b.textContent)});
+$$('.filters button').forEach(b=>b.onclick=()=>{pressed(b);$$('.card').forEach((el,i)=>el.hidden=b!==b.parentNode.firstElementChild&&cases[el.dataset.id].type!==b.textContent)});
 const modal=$('dialog');
 function toggle(set,draw){
  const group=$('.toggle');
@@ -94,6 +156,16 @@ function toggle(set,draw){
 function showCase(i){
  const item=cases[i];
  $('#area').textContent=item.type;
+ if(item.repo){
+  $('#conteudo').innerHTML=`<h2 id="case-title">${item.name}</h2><p>${item.note}</p>
+   <div class="demo"><h3>${item.prompt}</h3>
+   <small>${tr('Simulação local com dados fictícios','Local simulation with fictional data')}</small>
+   <div id="controls"></div><div id="results" aria-live="polite"></div></div>
+   <a class="btn primary" href="${codeRoot+item.repo}" target="_blank" rel="noopener">${tr('Ver código e testes','View code and tests')} ↗</a>`;
+  item.render($('#controls'),$('#results'));
+  modal.showModal();modal.scrollTop=0;
+  return;
+ }
  $('#conteudo').innerHTML='<h2 id="case-title">'+item.name+'</h2>'+item.info.map(s=>'<p>'+s+'</p>').join('')+'<div class="demo"></div><a class="btn" target="_blank" rel="noopener" href="'+item.file+'.pdf"><svg class="icon"><use href="#pdf"/></svg>'+tr("Abrir projeto em PDF","Open project PDF")+'</a>';
  const demo=$('.demo');
  if(item.metrics){
@@ -120,7 +192,27 @@ function showCase(i){
  }
  modal.showModal();modal.scrollTop=0;
 }
-$$('.card').forEach((el,i)=>el.onclick=()=>showCase(i));
+$$('.card').forEach(el=>{
+ const i=Number(el.dataset.id);
+ el.querySelector('button').onclick=()=>{
+   if(cases[i].repo){
+     const url=new URL(location.href);
+     if(!english) url.searchParams.set('lang','pt');
+     url.searchParams.set('project',cases[i].repo);
+     url.searchParams.delete('category');
+     url.hash='projetos';
+     history.replaceState(null,'',url);
+   }
+   showCase(i);
+ };
+});
+modal.addEventListener('close',()=>{
+ const url=new URL(location.href);
+ if(url.searchParams.has('project')){
+   url.searchParams.delete('project');
+   history.replaceState(null,'',url);
+ }
+});
 $('#fechar').onclick=()=>modal.close();
 modal.onclick=e=>{const b=modal.getBoundingClientRect();if(e.target===modal&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))modal.close()};
 function menu(open){$('#menu').classList.toggle('open',open);$('#hamb').setAttribute('aria-expanded',open)}
@@ -154,3 +246,7 @@ localeLinks.forEach(a=>a.addEventListener('click',e=>{
  if(a.hasAttribute('aria-current')) { e.preventDefault(); return; }
  syncLanguages();
 }));
+
+const requested=new URLSearchParams(location.search).get('project');
+const deepLink=cases.findIndex(item=>item.repo===requested);
+if(deepLink>=0) showCase(deepLink);
