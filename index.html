@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+try {
+  const url = new URL(location.href);
+  if (document.documentElement.lang === 'en') {
+    localStorage.setItem('pm.locale','en');
+  } else if (url.searchParams.get('lang') === 'pt') {
+    localStorage.setItem('pm.locale','pt');
+    url.searchParams.delete('lang');
+    history.replaceState(null,'',url);
+  } else if (localStorage.getItem('pm.locale') === 'en') {
+    location.replace('./en/' + url.search + url.hash);
+  }
+} catch {}
+</script>
+<title>Pedro Martins | Analista de TI</title>
+<meta name="description" content="Portfólio de Pedro Martins, analista de TI em Brasília. Explore projetos de sistemas, automação de processos, integração de APIs e painéis em Power BI.">
+<meta name="theme-color" content="#080e17">
+<meta property="og:title" content="Pedro Martins | Portfólio de TI">
+<meta property="og:description" content="Conheça quatro projetos de sistemas, automação e dados. Explore os exemplos interativos e baixe meu currículo.">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:image" content="https://pedroxhmartins.github.io/portfolio/portfolio.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://pedroxhmartins.github.io/portfolio/">
+<link rel="canonical" href="https://pedroxhmartins.github.io/portfolio/">
+<link rel="alternate" hreflang="pt-BR" href="https://pedroxhmartins.github.io/portfolio/">
+<link rel="alternate" hreflang="en" href="https://pedroxhmartins.github.io/portfolio/en/">
+<link rel="alternate" hreflang="x-default" href="https://pedroxhmartins.github.io/portfolio/">
+<link rel="icon" href="marca.svg"><link rel="stylesheet" href="./estilo.css?v=3">
+<link rel="preload" as="font" type="font/ttf" href="DMSans_700Bold.ttf" crossorigin>
+<script defer src="./projetos.js?v=3"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<symbol id="in" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M20.5 2h-17A1.5 1.5 0 0 0 2 3.5v17A1.5 1.5 0 0 0 3.5 22h17a1.5 1.5 0 0 0 1.5-1.5v-17A1.5 1.5 0 0 0 20.5 2ZM8 19H5V9.5h3ZM6.5 8a1.75 1.75 0 1 1 0-3.5 1.75 1.75 0 0 1 0 3.5ZM19 19h-3v-4.7c0-2.95-3.5-2.72-3.5 0V19h-3V9.5h3v1.3c1.15-2.14 6.5-2.56 6.5 2.74Z"/></symbol>
+<symbol id="pdf" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 13h8M8 17h6"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" height="7" width="7" rx="1"/><rect x="14" y="3" height="7" width="7" rx="1"/><rect x="3" y="14" height="7" width="7" rx="1"/><rect x="14" y="14" height="7" width="7" rx="1"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+</svg>
+<a class="skip" href="#projetos">Ir para projetos</a>
+<header>
+<div class="wrap bar">
+<a href="#inicio" aria-label="Pedro Martins, início" class="brand"><img src="marca.svg" width="61" height="36" alt="PM"></a>
+<nav id="menu" aria-label="Menu principal"><a href="#inicio" aria-current="location">Início</a><a href="#projetos">Projetos</a><a href="#sobre">Sobre mim</a><a href="#contato">Contato</a></nav>
+<div class="languages" role="group" aria-label="Idioma">
+<a lang="pt-BR" hreflang="pt-BR" href="./?lang=pt" aria-label="Português" title="Português" aria-current="page">PT</a>
+<a lang="en" hreflang="en" href="./en/" aria-label="English" title="English">EN</a>
+</div>
+<a class="btn linkedin" target="_blank" rel="noopener" href="https://www.linkedin.com/in/pedromartinstec/"><svg class="icon"><use href="#in"/></svg>LinkedIn</a>
+<button id="hamb" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg class="icon"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button>
+</div></header>
+<main>
+<section id="inicio">
+<div class="wrap hero">
+<div class="stack" aria-hidden="true"><div class="matrix"></div><img src="./stack.svg" alt="" width="640" height="560" fetchpriority="high"></div>
+<div id="ondas" aria-hidden="true"></div>
+<div class="intro">
+<div class="eyebrow"><svg class="icon" viewBox="0 0 24 24"><path d="m6.5 6-5 6 5 6M17.5 6l5 6-5 6M14 3l-4 18"/></svg>Analista de TI</div>
+<h1>Pedro Martins<span>.</span></h1>
+<p>Desenvolvo sistemas, automatizo processos e crio painéis no Power BI para equipes de e&#8209;commerce.</p>
+<div class="actions"><a class="btn primary" href="#projetos"><svg class="icon"><use href="#grid"/></svg>Ver projetos</a><a class="btn" href="Pedro-Martins-CV.pdf" download><svg class="icon"><use href="#pdf"/></svg>Baixar currículo</a></div>
+<div class="local"><svg class="icon"><use href="#pin"/></svg>Brasília, DF · Brasil</div>
+</div>
+</div>
+</section>
+<section id="projetos" class="block">
+<div class="wrap">
+<div class="heading"><h2>Projetos selecionados<span>.</span></h2>
+<div class="filters" role="group" aria-label="Filtrar projetos por área">
+<button aria-pressed="true">Todos</button><button aria-pressed="false">Sistemas</button><button aria-pressed="false">Dados</button><button aria-pressed="false">Automação</button>
+</div></div>
+<div class="cards" id="lista" aria-live="polite"></div>
+<noscript><a href="EasyTech-Workspace.pdf">EasyTech Workspace</a> · <a href="Pedidos-AnyMarket.pdf">Pedidos e prazos</a> · <a href="Automacao-de-Processos.pdf">Automação de processos</a> · <a href="Garantias-RMA.pdf">Garantias</a></noscript>
+</div>
+</section>
+<section id="sobre" class="block"><div class="wrap bio">
+<div><h2>Sobre mim<span>.</span></h2>
+<p>Entrei na EasyTech como estagiário de TI. No suporte, aprendi a investigar cada problema com quem o encontra no dia a dia. Hoje, como analista, uso essas conversas para definir o que precisa mudar no sistema.</p>
+<p>Trabalho com Power BI, APIs REST e TOTVS Protheus. Acompanho as entregas desde o levantamento de requisitos até os testes com a equipe e a validação em produção.</p>
+<a class="btn" href="Pedro-Martins-CV.pdf" download><svg class="icon"><use href="#pdf"/></svg>Baixar currículo</a></div>
+<div class="timeline"><h3>Trajetória</h3>
+<div><b>Analista de TI</b><small>EasyTech · jun. 2026 até o momento</small></div>
+<div><b>Estagiário de TI</b><small>EasyTech · jan. a jun. 2026</small></div>
+<div><b>Análise e Desenvolvimento de Sistemas</b><small>Graduação tecnológica · Anhanguera Educacional · 2024 a 2026</small></div>
+<details><summary>Cursos e certificações</summary><ul><li>Introduction to Cybersecurity · Cisco</li><li>Ethical Hacker · Cisco</li><li>Cybersecurity Fundamentals · IBM</li><li>AWS Skills Centers Job Roles in the Cloud · AWS</li></ul><a class="inline" href="https://www.linkedin.com/in/pedromartinstec/details/certifications/" rel="noopener" target="_blank">Ver no LinkedIn</a></details>
+</div></div></section>
+<section class="block" id="contato"><div class="wrap"><h2>Vamos conversar<span>?</span></h2>
+<p>Para falar sobre uma oportunidade ou um projeto de sistemas, automação ou Power BI, entre em contato pelo LinkedIn.</p>
+<div class="actions"><a class="btn primary" target="_blank" rel="noopener" href="https://www.linkedin.com/in/pedromartinstec/"><svg class="icon"><use href="#in"/></svg>Falar pelo LinkedIn</a>
+<a class="btn" target="_blank" rel="noopener" href="https://www.linkedin.com/services/page/45436a32b988000592/">Conhecer serviços</a></div></div></section>
+</main>
+<footer><div class="wrap"><img src="marca.svg" alt="" width="42" height="26"><span>© 2026 Pedro Martins</span><a href="#inicio">Voltar ao início</a></div></footer>
+<dialog aria-labelledby="case-title"><div class="dialogTop"><div class="eyebrow" id="area"></div><button aria-label="Fechar projeto" id="fechar"><svg class="icon"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div><div id="conteudo"></div></dialog>
+</body></html>
